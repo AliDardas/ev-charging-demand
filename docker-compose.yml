@@ -1,0 +1,29 @@
+services:
+  backend:
+    image: ev-backend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      EV_DB_DSN: "host.docker.internal:1521/XEPDB1"
+      EV_DB_PASSWORD: "${EV_DB_PASSWORD:?Set EV_DB_PASSWORD first}"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  frontend:
+    image: ev-frontend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      EV_API_URL: "http://backend:8001"
+    depends_on:
+      backend:
+        condition: service_healthy

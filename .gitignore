@@ -1,0 +1,11 @@
+*.csv
+*.pkl
+.env*
+mainn.ipynb
+main.ipynb
+__pycache__/
+*.pyc
+.vscode/
+.ipynb_checkpoints/
+.venv/
+venv/
